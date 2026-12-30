@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYSARAHAHMAD — Official Store | Bundling Gacor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            soft: '#FCE7F3',
+                            light: '#FBCFE8',
+                            pink: '#EC4899',
+                            magenta: '#DB2777',
+                            dark: '#9D174D',
+                            green: '#10B981',
+                            greenDark: '#059669',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(219, 39, 119, 0.15)',
+                        'card': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations & utilities */
+        @keyframes checkmark {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            50% { transform: scale(1.15) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .animate-check {
+            animation: checkmark 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .animate-ring {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        /* Drawer transition */
+        .drawer-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .drawer-panel {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Print styles for receipt */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-receipt-area, #print-receipt-area * {
+                visibility: visible;
+            }
+            #print-receipt-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 24px;
+                background: white !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-soft selection:text-brand-magenta">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-brand-magenta via-brand-pink to-brand-magenta text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        ✨ PROMO SPESIAL: <span class="font-bold">BUNDLING GACOR</span> Hemat Rp 86.000! Gratis Ongkir Voucher Tersedia • 100% Original BPOM & Halal
+    </div>
+
+    <!-- 1. HEADER & NAVIGASI -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-pink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-pink to-brand-magenta flex items-center justify-center text-white font-extrabold text-lg shadow-sm group-hover:scale-105 transition">
+                        BS
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-base sm:text-lg font-extrabold tracking-widest text-slate-900">BY<span class="text-brand-magenta">SARAH</span>AHMAD</span>
+                        <span class="block text-[10px] tracking-[0.2em] text-slate-400 font-semibold uppercase">Health & Beauty</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#beranda" class="hover:text-brand-magenta transition">Beranda</a>
+                    <a href="#produk" class="hover:text-brand-magenta transition">Produk</a>
+                    <a href="#cara-konsumsi" class="hover:text-brand-magenta transition">Cara Konsumsi</a>
+                    <a href="#testimoni" class="hover:text-brand-magenta transition">Testimoni</a>
+                </nav>
+
+                <!-- Cart & Mobile Menu Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openCart()" class="relative flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-brand-soft hover:bg-brand-light text-brand-magenta font-bold text-sm transition active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand-magenta text-white text-[11px] font-bold">0</span>
+                    </button>
+
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-pink-50 hover:text-brand-magenta transition" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-pink-100 bg-white px-4 py-3 space-y-2 shadow-lg">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand-magenta">Beranda</a>
+            <a href="#produk" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand-magenta">Produk</a>
+            <a href="#cara-konsumsi" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand-magenta">Cara Konsumsi</a>
+            <a href="#testimoni" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-soft hover:text-brand-magenta">Testimoni</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-brand-soft via-pink-50/60 to-white pt-10 pb-16 sm:pt-14 sm:pb-24">
+        <!-- Decorative blobs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-72 h-72 bg-emerald-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-pink-200 shadow-sm text-xs font-bold text-brand-magenta">
+                        <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                        PAKET TERLARIS • BYSARAHAHMAD
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-magenta to-brand-pink">BUNDLING GACOR</span>
+                        <span class="block text-2xl sm:text-3xl font-bold text-slate-700 mt-2">
+                            Ficool + Oil 200ml + Teh Hijau 30 pcs
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Kombinasi lengkap untuk membantu metabolisme, melancarkan pencernaan, dan menyegarkan tubuh setiap hari. Rasa lezat, praktis, dan aman dikonsumsi rutin.
+                    </p>
+
+                    <!-- Price Callout -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 bg-white/80 backdrop-blur border border-pink-100 rounded-2xl p-4 shadow-sm w-fit mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-xs font-semibold text-slate-400 line-through">Rp 400.000</div>
+                            <div class="text-3xl font-extrabold text-brand-magenta">Rp 317.000</div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-brand-greenDark border border-emerald-200 text-xs font-extrabold">
+                            HEMAT 22%
+                        </span>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                        <button onclick="buyNow('bundling-gacor')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-magenta to-brand-pink hover:from-brand-dark hover:to-brand-magenta text-white font-bold text-base shadow-soft flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5 active:scale-95">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                            Pesan Sekarang
+                        </button>
+                        <button onclick="addToCart('bundling-gacor')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white border-2 border-brand-pink/30 hover:border-brand-magenta text-brand-magenta font-bold text-base flex items-center justify-center gap-2 transition">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            + Keranjang
+                        </button>
+                    </div>
+
+                    <!-- Official Badges -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3 text-xs font-semibold text-slate-600">
+                        <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-100 shadow-sm">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-brand-green"></i>
+                            Resmi BPOM RI
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-100 shadow-sm">
+                            <i data-lucide="badge-check" class="w-4 h-4 text-brand-green"></i>
+                            Halal Indonesia
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-100 shadow-sm">
+                            <i data-lucide="truck" class="w-4 h-4 text-brand-pink"></i>
+                            Pengiriman Seluruh RI
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Product Showcase -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="relative w-full max-w-md lg:max-w-lg">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-pink/20 to-emerald-200/20 rounded-3xl blur-2xl transform rotate-3"></div>
+                        <div class="relative bg-white rounded-3xl p-4 sm:p-6 shadow-soft border border-pink-100">
+                            <!-- Illustrated Bundle Card -->
+                            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-brand-soft via-pink-50 to-white aspect-square flex flex-col items-center justify-center p-6 border border-pink-100">
+                                <!-- Top Tag -->
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-magenta text-white text-xs font-extrabold shadow-sm">
+                                    BEST SELLER
+                                </span>
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-green text-white text-xs font-extrabold shadow-sm">
+                                    ISI 3 PRODUK
+                                </span>
+
+                                <!-- Visual Representation of the 3 Products -->
+                                <div class="flex items-end justify-center gap-3 sm:gap-5 w-full mt-4">
+                                    <!-- Teh Hijau Pouch -->
+                                    <div class="w-24 sm:w-28 h-40 sm:h-48 rounded-2xl bg-gradient-to-b from-pink-300 via-pink-100 to-emerald-100 border border-white shadow-md flex flex-col items-center justify-between p-2.5 transform -rotate-3 hover:rotate-0 transition">
+                                        <span class="text-[8px] font-bold tracking-widest text-white uppercase">BYSARAHAHMAD</span>
+                                        <div class="text-center">
+                                            <div class="w-25 h-25 mx-auto rounded-full bg-white/80 flex items-center justify-center shadow-inner">
+                                                <img src="img/IMG-Teh-hijau.jpg.jpeg" alt="Bundling Gacor BYSARAHAHMAD" class="w-full h-full object-cover" />
+                                            </div>
+                                            <span class="block text-[10px] font-extrabold text-brand-greenDark mt-1.5 leading-tight">TEH HIJAU</span>
+                                            <span class="block text-[8px] text-slate-600 font-medium">Rasa Leci</span>
+                                        </div>
+                                        <span class="text-[8px] font-bold bg-white/70 text-brand-greenDark px-2 py-0.5 rounded-full">30 Kantong</span>
+                                    </div>
+
+                                    <!-- Ficool Box (Center) -->
+                                    <div class="w-28 sm:w-36 h-48 sm:h-56 rounded-2xl bg-gradient-to-b from-brand-pink to-brand-magenta border-2 border-white shadow-xl flex flex-col items-center justify-between p-3 z-10 hover:scale-105 transition">
+                                        <span class="text-[8px] font-bold tracking-widest text-pink-100 uppercase">BYSARAHAHMAD</span>
+                                        <div class="text-center text-white">
+                                            <div class="text-2xl sm:text-3xl font-black italic tracking-tight drop-shadow">Ficool</div>
+                                            <span class="block text-[8px] sm:text-[9px] text-pink-100 font-semibold mt-1 leading-tight">Mixberry & Beetroot</span>
+                                        </div>
+                                        <div class="w-25 h-25 rounded-full bg-white text-brand-magenta flex flex-col items-center justify-center font-extrabold leading-none shadow">
+                                            <img src="img/ficool.jpg.jpeg" alt="Bundling Gacor BYSARAHAHMAD" class="w-full h-full object-cover" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Olive Oil Bottle -->
+                                    <div class="w-20 sm:w-24 h-36 sm:h-44 flex flex-col items-center transform rotate-3 hover:rotate-0 transition">
+                                        <div class="w-8 h-5 bg-slate-100 rounded-t-md border border-slate-200"></div>
+                                        <div class="w-full flex-1 rounded-2xl bg-gradient-to-b from-amber-300 via-yellow-400 to-amber-500 border border-white shadow-md flex items-center justify-center p-1.5">
+                                            <div class="bg-white/95 rounded-lg p-1.5 text-center w-full shadow-sm">
+                                                <img src="img/olive-oil.jpeg" alt="Bundling Gacor BYSARAHAHMAD" class="w-full h-full object-cover" />
+                                                <span class="block text-[7px] font-extrabold text-slate-800 leading-tight">EXTRA VIRGIN</span>
+                                                <span class="block text-[8px] font-black text-emerald-700 leading-tight">OLIVE OIL</span>
+                                                <span class="block text-[7px] text-slate-500 mt-0.5">200 ml</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom label -->
+                                <div class="mt-6 px-4 py-1.5 rounded-full bg-white shadow-sm border border-pink-100 text-[11px] sm:text-xs font-bold text-slate-700">
+                                    1 Box Ficool (7 Sachet @15gr) + Oil 200ml + Teh Hijau 30 pcs
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KATALOG PRODUK -->
+    <section id="produk" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-magenta bg-brand-soft px-3 py-1 rounded-full">Katalog Resmi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Pilih Paket & Produk Favoritmu</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">Tersedia paket hemat Bundling Gacor maupun pembelian satuan sesuai kebutuhan harian Anda.</p>
+            </div>
+
+            <!-- Product Grid (Rendered dynamically via JS) -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards inserted by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CARA KONSUMSI -->
+    <section id="cara-konsumsi" class="py-16 sm:py-24 bg-gradient-to-b from-brand-soft/60 to-white border-y border-pink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-greenDark bg-emerald-100 px-3 py-1 rounded-full">Panduan Rutin</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Cara Konsumsi Bundling Gacor</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">Ikuti langkah sederhana ini setiap hari untuk hasil yang maksimal dan tubuh lebih bugar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pink-100 shadow-card hover:shadow-soft transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-brand-green flex items-center justify-center font-extrabold text-lg mb-5">
+                        <i data-lucide="sunrise" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-brand-greenDark uppercase tracking-wider">Pagi Hari</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Teh Hijau Rasa Leci</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Seduh 1 kantong teh hijau dengan 150–200ml air hangat. Diamkan 3–5 menit, nikmati hangat sebelum atau sesudah sarapan.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pink-100 shadow-card hover:shadow-soft transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center font-extrabold text-lg mb-5">
+                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Pagi / Siang Hari</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Extra Virgin Olive Oil</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Konsumsi 1 sendok makan langsung di pagi hari atau campurkan sebagai dressing salad & menu sehat harian Anda.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pink-100 shadow-card hover:shadow-soft transition">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-soft text-brand-magenta flex items-center justify-center font-extrabold text-lg mb-5">
+                        <i data-lucide="moon" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-brand-magenta uppercase tracking-wider">Malam Hari</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">Ficool Mixberry</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Larutkan 1 sachet Ficool (15gr) dengan 150ml air dingin atau air biasa. Aduk rata dan segera minum sebelum tidur.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TESTIMONI -->
+    <section id="testimoni" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-magenta bg-brand-soft px-3 py-1 rounded-full">Ulasan Pelanggan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Kata Mereka yang Sudah Mencoba</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">Ribuan paket Bundling Gacor telah terkirim ke seluruh Indonesia dengan kepuasan tinggi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-100">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        "Awalnya ragu tapi setelah 1 paket Bundling Gacor, badan terasa jauh lebih enteng. Rasa Ficool mixberry-nya enak banget nggak bikin eneg, teh hijau lecinya wangi!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-brand-soft text-brand-magenta font-bold text-sm flex items-center justify-center">RN</div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Rina Novita</div>
+                            <div class="text-xs text-slate-500">Jakarta Selatan • Pembeli Terverifikasi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-100">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        "Olive oil-nya lembut banget di tenggorokan. Paket bundling ini benar-benar hemat daripada beli satuan. Pengiriman ke Medan juga cepat dan aman."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-emerald-100 text-brand-greenDark font-bold text-sm flex items-center justify-center">DW</div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Dina Wulandari</div>
+                            <div class="text-xs text-slate-500">Medan • Pembeli Terverifikasi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-6 border border-slate-100">
+                    <div class="flex items-center gap-1 text-amber-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        "Sudah repeat order ke-3! Proses checkout di web ini gampang banget, bisa bayar pakai QRIS langsung terkonfirmasi. Sukses terus BYSARAHAHMAD."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-pink-100 text-brand-pink font-bold text-sm flex items-center justify-center">SA</div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900">Siti Aisyah</div>
+                            <div class="text-xs text-slate-500">Bandung • Pembeli Terverifikasi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-pink to-brand-magenta flex items-center justify-center text-white font-extrabold">
+                            BS
+                        </div>
+                        <span class="text-lg font-extrabold tracking-widest text-white">BY<span class="text-brand-pink">SARAH</span>AHMAD</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Solusi kesehatan & kecantikan modern berbahan berkualitas untuk menunjang gaya hidup aktif Anda setiap hari.
+                    </p>
+                </div>
+
+                <!-- Guarantee -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Jaminan Resmi</h4>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-brand-green"></i>
+                            <span>Terdaftar Resmi BPOM RI</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="badge-check" class="w-5 h-5 text-brand-green"></i>
+                            <span>Tersertifikasi Halal Indonesia</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="lock" class="w-5 h-5 text-brand-pink"></i>
+                            <span>Transaksi 100% Aman & Terenkripsi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Hubungi Kami</h4>
+                    <div class="space-y-2.5 text-sm text-slate-400">
+                        <p class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-brand-pink"></i>
+                            WhatsApp: 0812-3456-7890
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-pink"></i>
+                            cs@bysarahahmad.id
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-pink"></i>
+                            Senin - Sabtu, 08:00 - 17:00 WIB
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-500">
+                © 2026 <strong class="text-slate-300">BYSARAHAHMAD</strong>. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- SLIDE-OVER CART DRAWER                     -->
+    <!-- ========================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div id="cart-backdrop" onclick="closeCart()" class="drawer-backdrop absolute inset-0 bg-slate-900/50 backdrop-blur-xs opacity-0"></div>
+        
+        <!-- Panel -->
+        <div id="cart-panel" class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-pink-100 bg-brand-soft/40">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-magenta"></i>
+                    <h3 class="font-bold text-slate-900 text-lg">Keranjang Belanja</h3>
+                </div>
+                <button onclick="closeCart()" class="p-2 rounded-full hover:bg-pink-100 text-slate-500 hover:text-brand-magenta transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Footer / Subtotal -->
+            <div class="border-t border-pink-100 px-6 py-5 bg-slate-50 space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-600 font-medium">Subtotal Produk</span>
+                    <span id="cart-subtotal" class="text-lg font-extrabold text-brand-magenta">Rp 0</span>
+                </div>
+                <button id="btn-checkout" onclick="startCheckout()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-magenta to-brand-pink hover:from-brand-dark hover:to-brand-magenta text-white font-bold text-sm shadow-soft flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    Lanjut ke Pemesanan
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CHECKOUT MODAL (STEPPER 1 -> 2 -> 3)       -->
+    <!-- ========================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-start sm:items-center justify-center p-2 sm:p-4">
+        <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden my-4 sm:my-8">
+            
+            <!-- Modal Header & Stepper (Hidden on print) -->
+            <div class="no-print bg-gradient-to-r from-brand-soft via-pink-50 to-white px-5 sm:px-8 py-5 border-b border-pink-100">
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Proses Transaksi</h3>
+                        <p class="text-xs text-slate-500">BYSARAHAHMAD Official Checkout</p>
+                    </div>
+                    <button onclick="closeCheckout()" class="p-2 rounded-full hover:bg-pink-100 text-slate-500 hover:text-brand-magenta transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Stepper Indicator -->
+                <div class="flex items-center justify-between relative">
+                    <div class="absolute left-0 right-0 top-4 h-0.5 bg-pink-200 -z-0"></div>
+                    <div id="step-progress" class="absolute left-0 top-4 h-0.5 bg-brand-magenta transition-all duration-300 -z-0" style="width: 0%"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative z-10 flex flex-col items-center gap-1.5">
+                        <div id="step-dot-1" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-brand-magenta text-white ring-4 ring-white transition">1</div>
+                        <span id="step-label-1" class="text-[11px] font-bold text-brand-magenta">Pemesanan</span>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative z-10 flex flex-col items-center gap-1.5">
+                        <div id="step-dot-2" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-pink-100 text-slate-400 ring-4 ring-white transition">2</div>
+                        <span id="step-label-2" class="text-[11px] font-semibold text-slate-400">Pembayaran</span>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative z-10 flex flex-col items-center gap-1.5">
+                        <div id="step-dot-3" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-pink-100 text-slate-400 ring-4 ring-white transition">3</div>
+                        <span id="step-label-3" class="text-[11px] font-semibold text-slate-400">Selesai</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-8 max-h-[75vh] overflow-y-auto">
+                
+                <!-- STEP 1: DATA PEMESANAN -->
+                <div id="checkout-step-1" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap *</label>
+                            <input type="text" id="cust-name" placeholder="Contoh: Rina Novita" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-magenta focus:ring-2 focus:ring-brand-soft outline-none text-sm transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">No. WhatsApp *</label>
+                            <input type="tel" id="cust-phone" placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-magenta focus:ring-2 focus:ring-brand-soft outline-none text-sm transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Email *</label>
+                            <input type="email" id="cust-email" placeholder="nama@email.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-magenta focus:ring-2 focus:ring-brand-soft outline-none text-sm transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Kota / Kabupaten *</label>
+                            <select id="cust-city" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-magenta focus:ring-2 focus:ring-brand-soft outline-none text-sm bg-white transition">
+                                <option value="">-- Pilih Kota --</option>
+                                <option value="Jakarta">DKI Jakarta</option>
+                                <option value="Medan">Medan</option>
+                                <option value="Bandung">Bandung</option>
+                                <option value="Surabaya">Surabaya</option>
+                                <option value="Yogyakarta">Yogyakarta</option>
+                                <option value="Semarang">Semarang</option>
+                                <option value="Makassar">Makassar</option>
+                                <option value="Palembang">Palembang</option>
+                                <option value="Kota Lainnya">Kota Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Lengkap *</label>
+                        <textarea id="cust-address" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan, kode pos" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-brand-magenta focus:ring-2 focus:ring-brand-soft outline-none text-sm transition resize-none"></textarea>
+                    </div>
+
+                    <!-- Courier Selection -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Ekspedisi Pengiriman *</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="courier" value="JNE Reguler" data-cost="18000" checked onchange="updateCheckoutSummary()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-magenta peer-checked:bg-brand-soft/40 transition">
+                                    <div class="text-sm font-bold text-slate-900">JNE Reguler</div>
+                                    <div class="text-xs text-slate-500">Est. 2–3 hari</div>
+                                    <div class="text-sm font-extrabold text-brand-magenta mt-1">Rp 18.000</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="courier" value="J&T Express" data-cost="20000" onchange="updateCheckoutSummary()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-magenta peer-checked:bg-brand-soft/40 transition">
+                                    <div class="text-sm font-bold text-slate-900">J&T Express</div>
+                                    <div class="text-xs text-slate-500">Est. 1–2 hari</div>
+                                    <div class="text-sm font-extrabold text-brand-magenta mt-1">Rp 20.000</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="courier" value="SiCepat" data-cost="15000" onchange="updateCheckoutSummary()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-magenta peer-checked:bg-brand-soft/40 transition">
+                                    <div class="text-sm font-bold text-slate-900">SiCepat</div>
+                                    <div class="text-xs text-slate-500">Est. 2–4 hari</div>
+                                    <div class="text-sm font-extrabold text-brand-magenta mt-1">Rp 15.000</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Summary Box -->
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-2 text-sm">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Subtotal Produk</span>
+                            <span id="summary-subtotal" class="font-semibold text-slate-900">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Ongkos Kirim (<span id="summary-courier-name">JNE Reguler</span>)</span>
+                            <span id="summary-shipping" class="font-semibold text-slate-900">Rp 18.000</span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-slate-200 text-base">
+                            <span class="font-bold text-slate-900">Total Bayar</span>
+                            <span id="summary-total" class="font-extrabold text-brand-magenta">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button onclick="goToPaymentStep()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-magenta to-brand-pink hover:from-brand-dark hover:to-brand-magenta text-white font-bold text-sm shadow-soft flex items-center justify-center gap-2 transition">
+                        Lanjut ke Pembayaran
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- STEP 2: PEMBAYARAN -->
+                <div id="checkout-step-2" class="hidden space-y-5">
+                    <!-- Countdown Banner -->
+                    <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3">
+                        <div class="flex items-center gap-2 text-amber-800 text-xs sm:text-sm font-semibold">
+                            <i data-lucide="timer" class="w-4 h-4"></i>
+                            Batas waktu pembayaran
+                        </div>
+                        <div id="payment-countdown" class="font-mono font-extrabold text-amber-700 text-sm sm:text-base">23:59:59</div>
+                    </div>
+
+                    <!-- Total Payable -->
+                    <div class="text-center bg-brand-soft/50 border border-pink-100 rounded-2xl py-3">
+                        <span class="text-xs font-semibold text-slate-500">Total yang harus dibayar</span>
+                        <div id="payment-total-display" class="text-2xl font-extrabold text-brand-magenta">Rp 0</div>
+                    </div>
+
+                    <!-- Payment Method Tabs -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Metode Pembayaran</label>
+                        <div class="grid grid-cols-3 gap-2 mb-4">
+                            <button type="button" onclick="selectPaymentTab('va')" id="tab-va" class="py-2.5 px-2 rounded-xl border-2 border-brand-magenta bg-brand-soft/50 text-brand-magenta text-xs font-bold transition">
+                                Transfer / VA
+                            </button>
+                            <button type="button" onclick="selectPaymentTab('ewallet')" id="tab-ewallet" class="py-2.5 px-2 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold transition hover:border-pink-200">
+                                E-Wallet
+                            </button>
+                            <button type="button" onclick="selectPaymentTab('qris')" id="tab-qris" class="py-2.5 px-2 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold transition hover:border-pink-200">
+                                QRIS
+                            </button>
+                        </div>
+
+                        <!-- Tab Content: Virtual Account -->
+                        <div id="panel-va" class="space-y-3">
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="selectBank('BCA')" class="bank-btn py-2 rounded-xl border-2 border-brand-magenta bg-white text-xs font-extrabold text-slate-800" data-bank="BCA">BCA VA</button>
+                                <button type="button" onclick="selectBank('Mandiri')" class="bank-btn py-2 rounded-xl border-2 border-slate-200 bg-white text-xs font-extrabold text-slate-600" data-bank="Mandiri">Mandiri VA</button>
+                                <button type="button" onclick="selectBank('BRI')" class="bank-btn py-2 rounded-xl border-2 border-slate-200 bg-white text-xs font-extrabold text-slate-600" data-bank="BRI">BRI VA</button>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+                                <div>
+                                    <div id="va-bank-label" class="text-xs font-semibold text-slate-500">Nomor Virtual Account BCA</div>
+                                    <div id="va-number" class="font-mono text-lg sm:text-xl font-extrabold text-slate-900 tracking-wider mt-0.5">8277 0812 3456 7890</div>
+                                </div>
+                                <button type="button" onclick="copyVA()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-magenta hover:text-brand-magenta text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    Salin
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content: E-Wallet -->
+                        <div id="panel-ewallet" class="hidden space-y-2.5">
+                            <label class="flex items-center justify-between p-3.5 rounded-xl border-2 border-slate-200 has-[:checked]:border-brand-magenta has-[:checked]:bg-brand-soft/30 cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 font-extrabold text-xs flex items-center justify-center">GP</div>
+                                    <span class="text-sm font-bold text-slate-800">GoPay</span>
+                                </div>
+                                <input type="radio" name="ewallet" value="GoPay" checked class="accent-brand-magenta w-4 h-4">
+                            </label>
+                            <label class="flex items-center justify-between p-3.5 rounded-xl border-2 border-slate-200 has-[:checked]:border-brand-magenta has-[:checked]:bg-brand-soft/30 cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 font-extrabold text-xs flex items-center justify-center">OV</div>
+                                    <span class="text-sm font-bold text-slate-800">OVO</span>
+                                </div>
+                                <input type="radio" name="ewallet" value="OVO" class="accent-brand-magenta w-4 h-4">
+                            </label>
+                            <label class="flex items-center justify-between p-3.5 rounded-xl border-2 border-slate-200 has-[:checked]:border-brand-magenta has-[:checked]:bg-brand-soft/30 cursor-pointer transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 font-extrabold text-xs flex items-center justify-center">DN</div>
+                                    <span class="text-sm font-bold text-slate-800">DANA</span>
+                                </div>
+                                <input type="radio" name="ewallet" value="DANA" class="accent-brand-magenta w-4 h-4">
+                            </label>
+                        </div>
+
+                        <!-- Tab Content: QRIS -->
+                        <div id="panel-qris" class="hidden flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+                            <span class="text-xs font-extrabold tracking-widest text-slate-700 mb-2">QRIS • BYSARAHAHMAD</span>
+                            <!-- Inline SVG QR Illustration -->
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200">
+                                <svg class="w-36 h-36 text-slate-900" viewBox="0 0 100 100" fill="currentColor">
+                                    <rect x="4" y="4" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                    <rect x="11" y="11" width="12" height="12" rx="1"/>
+                                    <rect x="70" y="4" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                    <rect x="77" y="11" width="12" height="12" rx="1"/>
+                                    <rect x="4" y="70" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                    <rect x="11" y="77" width="12" height="12" rx="1"/>
+                                    <rect x="38" y="8" width="6" height="6"/>
+                                    <rect x="50" y="8" width="12" height="6"/>
+                                    <rect x="38" y="20" width="12" height="6"/>
+                                    <rect x="56" y="20" width="6" height="12"/>
+                                    <rect x="8" y="38" width="6" height="12"/>
+                                    <rect x="20" y="44" width="12" height="6"/>
+                                    <rect x="38" y="38" width="24" height="24" rx="4" fill="#DB2777"/>
+                                    <rect x="44" y="44" width="12" height="12" rx="2" fill="#FFFFFF"/>
+                                    <rect x="68" y="38" width="6" height="12"/>
+                                    <rect x="80" y="38" width="12" height="6"/>
+                                    <rect x="74" y="50" width="12" height="6"/>
+                                    <rect x="38" y="70" width="12" height="6"/>
+                                    <rect x="56" y="70" width="6" height="12"/>
+                                    <rect x="68" y="68" width="12" height="6"/>
+                                    <rect x="86" y="68" width="6" height="12"/>
+                                    <rect x="38" y="82" width="6" height="10"/>
+                                    <rect x="50" y="88" width="12" height="6"/>
+                                    <rect x="68" y="80" width="6" height="12"/>
+                                    <rect x="80" y="86" width="12" height="6"/>
+                                </svg>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2.5">Scan menggunakan GoPay, OVO, DANA, ShopeePay, atau Mobile Banking Anda.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-2">
+                        <button type="button" onclick="setStep(1)" class="px-5 py-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition">
+                            Kembali
+                        </button>
+                        <button type="button" onclick="confirmPayment()" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-brand-green to-brand-greenDark hover:opacity-95 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            Bayar Sekarang / Konfirmasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: TRANSAKSI SUKSES -->
+                <div id="checkout-step-3" class="hidden">
+                    <div id="print-receipt-area" class="space-y-5">
+                        <!-- Animated Green Check -->
+                        <div class="flex flex-col items-center text-center pt-2">
+                            <div class="relative w-20 h-20 flex items-center justify-center mb-3">
+                                <div class="absolute inset-0 rounded-full bg-emerald-200 animate-ring"></div>
+                                <div class="relative w-16 h-16 rounded-full bg-brand-green text-white flex items-center justify-center shadow-lg animate-check">
+                                    <i data-lucide="check" class="w-9 h-9 stroke-[3]"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-slate-900">Transaksi Berhasil!</h3>
+                            <p class="text-sm text-slate-500 mt-1">Terima kasih telah berbelanja di <strong class="text-brand-magenta">BYSARAHAHMAD</strong></p>
+                            <div class="mt-3 px-4 py-1.5 rounded-full bg-brand-soft text-brand-magenta font-mono text-xs font-extrabold">
+                                Nomor Pesanan: <span id="receipt-order-id">#BSA-2026-0001</span>
+                            </div>
+                        </div>
+
+                        <!-- Receipt Details -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4 text-sm">
+                            <div class="grid grid-cols-2 gap-3 pb-3 border-b border-slate-200">
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-slate-400">Nama Penerima</span>
+                                    <span id="receipt-name" class="font-bold text-slate-800">-</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-slate-400">No. WhatsApp</span>
+                                    <span id="receipt-phone" class="font-bold text-slate-800">-</span>
+                                </div>
+                                <div class="col-span-2">
+                                    <span class="block text-[11px] font-semibold text-slate-400">Alamat Pengiriman</span>
+                                    <span id="receipt-address" class="font-medium text-slate-700">-</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-slate-400">Ekspedisi</span>
+                                    <span id="receipt-courier" class="font-bold text-slate-800">-</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-slate-400">Metode Pembayaran</span>
+                                    <span id="receipt-payment" class="font-bold text-brand-greenDark">-</span>
+                                </div>
+                            </div>
+
+                            <!-- Purchased items -->
+                            <div class="space-y-2">
+                                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Rincian Produk</span>
+                                <div id="receipt-items" class="space-y-1.5"></div>
+                            </div>
+
+                            <!-- Total -->
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200 text-base">
+                                <span class="font-bold text-slate-900">Total Dibayar</span>
+                                <span id="receipt-total" class="font-extrabold text-brand-magenta text-lg">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Receipt Action Buttons -->
+                    <div class="no-print flex flex-col sm:flex-row gap-3 mt-6">
+                        <button type="button" onclick="window.print()" class="flex-1 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            Cetak Struk
+                        </button>
+                        <button type="button" onclick="resetAndShopAgain()" class="flex-1 py-3.5 rounded-2xl bg-brand-soft hover:bg-brand-light text-brand-magenta font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            Belanja Lagi
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        // --- 1. DATA PRODUK ---
+        const products = [
+            {
+                id: 'bundling-gacor',
+                name: 'Paket Bundling Gacor',
+                subtitle: 'Ficool + Extra Virgin Olive Oil 200ml + Teh Hijau Leci 30 pcs',
+                description: 'Paket hemat lengkap untuk metabolisme, pencernaan lancar, dan tubuh lebih segar.',
+                price: 317000,
+                originalPrice: 400000,
+                image: 'img/bundling.jpg.jpeg',
+                badge: 'HEMAT 22%',
+                badgeColor: 'bg-brand-magenta text-white',
+                bgClass: 'from-brand-soft via-pink-100 to-emerald-50',
+                icon: 'package-check',
+                iconColor: 'text-brand-magenta'
+            },
+            {
+                id: 'ficool',
+                name: 'Ficool Mixberry',
+                subtitle: '1 Box isi 7 sachet @15gr',
+                description: 'Minuman serbuk rasa mixberry & buah beetroot yang segar dan menyehatkan pencernaan.',
+                price: 154000,
+                originalPrice: 280000,
+                image: 'img/ficool.jpg.jpeg',
+                badge: 'BEST SELLER',
+                badgeColor: 'bg-pink-100 text-brand-magenta',
+                bgClass: 'from-pink-100 to-pink-50',
+                icon: 'sparkles',
+                iconColor: 'text-brand-pink'
+            },
+            {
+                id: 'teh-hijau',
+                name: 'Teh Hijau Rasa Buah Leci',
+                subtitle: 'Isi 30 kantong @2g',
+                description: 'Paduan teh hijau pilihan dengan aroma dan rasa buah leci yang menenangkan.',
+                price: 89000,
+                originalPrice: null,
+                image: 'img/IMG-Teh-hijau.jpg.jpeg',
+                badge: 'FAVORIT',
+                badgeColor: 'bg-emerald-100 text-brand-greenDark',
+                bgClass: 'from-emerald-100 to-pink-50',
+                icon: 'leaf',
+                iconColor: 'text-brand-green'
+            },
+            {
+                id: 'olive-oil',
+                name: 'Extra Virgin Olive Oil',
+                subtitle: 'Kemasan Botol 200ml',
+                description: 'Minyak zaitun murni kualitas terbaik untuk nutrisi harian dan kesehatan jantung.',
+                price: 88000,
+                originalPrice: 129000,
+                image: 'img/olive-oil.jpg.jpeg',
+                badge: '100% MURNI',
+                badgeColor: 'bg-amber-100 text-amber-700',
+                bgClass: 'from-amber-100 to-yellow-50',
+                icon: 'droplets',
+                iconColor: 'text-amber-500'
+            }
+        ];
+
+        // --- 2. STATE APLIKASI ---
+        let cart = [];
+        let selectedPaymentTab = 'va';
+        let selectedBank = 'BCA';
+        let countdownInterval = null;
+        let remainingSeconds = 24 * 3600 - 1;
+
+        const bankVANumbers = {
+            BCA: '8277 0812 3456 7890',
+            Mandiri: '8950 0812 3456 7890',
+            BRI: '1044 0812 3456 7890'
+        };
+
+        // Helper format Rupiah
+        function formatRp(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        // Helper Toast Notification (replaces alert())
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colorClass = type === 'error'
+                ? 'bg-red-600 text-white'
+                : 'bg-slate-900 text-white';
+
+            toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold ${colorClass} transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // --- 3. RENDER KATALOG PRODUK ---
+        function renderProducts() {
+    const grid = document.getElementById('product-grid');
+    grid.innerHTML = products.map(p => `
+        <article class="group bg-white rounded-3xl border border-pink-100 hover:border-brand-pink/50 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col overflow-hidden">
+            <!-- Product Visual Header (DIGANTI JADI GAMBAR FULL) -->
+            <div class="relative h-56 w-full bg-gradient-to-br ${p.bgClass} overflow-hidden">
+                <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-sm ${p.badgeColor}">
+                    ${p.badge}
+                </span>
+                ${p.image ? `
+                    <img
+                        src="${p.image}"
+                        alt="${p.name}"
+                        class="w-full h-full object-cover object-center block group-hover:scale-105 transition duration-300"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    />
+                    <div class="hidden w-full h-full flex items-center justify-center p-6">
+                        <div class="w-20 h-20 rounded-2xl bg-white/90 shadow-md flex items-center justify-center">
+                            <i data-lucide="${p.icon || 'package'}" class="w-10 h-10 ${p.iconColor || 'text-brand-magenta'}"></i>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="w-full h-full flex items-center justify-center p-6">
+                        <div class="w-20 h-20 rounded-2xl bg-white/90 shadow-md flex items-center justify-center group-hover:scale-110 transition duration-300">
+                            <i data-lucide="${p.icon || 'package'}" class="w-10 h-10 ${p.iconColor || 'text-brand-magenta'}"></i>
+                        </div>
+                    </div>
+                `}
+            </div>
+
+            <!-- Content -->
+            <div class="p-5 flex-1 flex flex-col">
+                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${p.name}</h3>
+                <p class="text-[11px] font-semibold text-brand-magenta mt-0.5">${p.subtitle}</p>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed flex-1">${p.description}</p>
+
+                <!-- Price -->
+                <div class="mt-4 pt-3 border-t border-slate-100">
+                    ${p.originalPrice ? `<div class="text-xs text-slate-400 line-through font-medium">${formatRp(p.originalPrice)}</div>` : `<div class="h-4"></div>`}
+                    <div class="text-xl font-extrabold text-brand-magenta">${formatRp(p.price)}</div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                    <button onclick="addToCart('${p.id}')" class="py-2.5 px-2 rounded-xl bg-brand-soft hover:bg-brand-light text-brand-magenta text-[11px] font-bold flex items-center justify-center gap-1 transition active:scale-95">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        Keranjang
+                    </button>
+                    <button onclick="buyNow('${p.id}')" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-brand-magenta to-brand-pink hover:from-brand-dark hover:to-brand-magenta text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow-sm transition active:scale-95">
+                        Beli Langsung
+                    </button>
+                </div>
+            </div>
+        </article>
+    `).join('');
+    lucide.createIcons();
+}
+        // --- 4. KERANJANG BELANJA ---
+        function addToCart(productId, openDrawerAfter = false) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            if (openDrawerAfter) {
+                openCart();
+            } else {
+                showToast(`${product.name} ditambahkan ke keranjang!`);
+            }
+        }
+
+        function buyNow(productId) {
+            const existing = cart.find(item => item.id === productId);
+            if (!existing) {
+                const product = products.find(p => p.id === productId);
+                if (product) cart.push({ ...product, qty: 1 });
+                updateCartUI();
+            }
+            startCheckout();
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function getCartSubtotal() {
+            return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-subtotal').textContent = formatRp(getCartSubtotal());
+            document.getElementById('btn-checkout').disabled = cart.length === 0;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full text-center py-12 text-slate-400">
+                        <div class="w-16 h-16 rounded-full bg-brand-soft flex items-center justify-center mb-3 text-brand-magenta">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-bold text-slate-700">Keranjang masih kosong</p>
+                        <p class="text-xs mt-1">Yuk pilih Paket Bundling Gacor favoritmu!</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${item.bgClass} flex items-center justify-center shrink-0">
+                            <i data-lucide="${item.icon}" class="w-6 h-6 ${item.iconColor}"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+                            <p class="text-xs font-extrabold text-brand-magenta mt-0.5">${formatRp(item.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 hover:border-brand-magenta text-slate-700 flex items-center justify-center text-xs font-bold">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 hover:border-brand-magenta text-slate-700 flex items-center justify-center text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeItem('${item.id}')" class="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition" title="Hapus">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function openCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const panel = document.getElementById('cart-panel');
+            drawer.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('translate-x-full');
+            });
+        }
+
+        function closeCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const panel = document.getElementById('cart-panel');
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('translate-x-full');
+            setTimeout(() => drawer.classList.add('hidden'), 300);
+        }
+
+        // --- 5. CHECKOUT & STEPPER ---
+        function startCheckout() {
+            if (cart.length === 0) {
+                showToast('Keranjang belanja Anda masih kosong!', 'error');
+                return;
+            }
+            closeCart();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            setStep(1);
+            updateCheckoutSummary();
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+            stopCountdown();
+        }
+
+        function setStep(step) {
+            // Toggle views
+            [1, 2, 3].forEach(s => {
+                document.getElementById(`checkout-step-${s}`).classList.toggle('hidden', s !== step);
+                const dot = document.getElementById(`step-dot-${s}`);
+                const label = document.getElementById(`step-label-${s}`);
+
+                if (s < step) {
+                    dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-brand-green text-white ring-4 ring-white transition';
+                    dot.innerHTML = '✓';
+                    label.className = 'text-[11px] font-bold text-brand-greenDark';
+                } else if (s === step) {
+                    dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-brand-magenta text-white ring-4 ring-white transition';
+                    dot.textContent = s;
+                    label.className = 'text-[11px] font-bold text-brand-magenta';
+                } else {
+                    dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-pink-100 text-slate-400 ring-4 ring-white transition';
+                    dot.textContent = s;
+                    label.className = 'text-[11px] font-semibold text-slate-400';
+                }
+            });
+
+            // Progress line
+            const progressWidth = step === 1 ? '0%' : step === 2 ? '50%' : '100%';
+            document.getElementById('step-progress').style.width = progressWidth;
+        }
+
+        function getSelectedCourier() {
+            const radio = document.querySelector('input[name="courier"]:checked');
+            return {
+                name: radio ? radio.value : 'JNE Reguler',
+                cost: radio ? parseInt(radio.dataset.cost, 10) : 18000
+            };
+        }
+
+        function updateCheckoutSummary() {
+            const subtotal = getCartSubtotal();
+            const courier = getSelectedCourier();
+            const total = subtotal + courier.cost;
+
+            document.getElementById('summary-subtotal').textContent = formatRp(subtotal);
+            document.getElementById('summary-courier-name').textContent = courier.name;
+            document.getElementById('summary-shipping').textContent = formatRp(courier.cost);
+            document.getElementById('summary-total').textContent = formatRp(total);
+            document.getElementById('payment-total-display').textContent = formatRp(total);
+        }
+
+        function goToPaymentStep() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const email = document.getElementById('cust-email').value.trim();
+            const city = document.getElementById('cust-city').value;
+            const address = document.getElementById('cust-address').value.trim();
+
+            if (!name || !phone || !email || !city || !address) {
+                showToast('Mohon lengkapi semua data pemesanan yang wajib diisi.', 'error');
+                return;
+            }
+
+            updateCheckoutSummary();
+            setStep(2);
+            startCountdown();
+        }
+
+        // --- 6. PEMBAYARAN (VA / E-WALLET / QRIS) ---
+        function selectPaymentTab(tab) {
+            selectedPaymentTab = tab;
+            ['va', 'ewallet', 'qris'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                const active = t === tab;
+
+                btn.className = active
+                    ? 'py-2.5 px-2 rounded-xl border-2 border-brand-magenta bg-brand-soft/50 text-brand-magenta text-xs font-bold transition'
+                    : 'py-2.5 px-2 rounded-xl border-2 border-slate-200 text-slate-600 text-xs font-bold transition hover:border-pink-200';
+                panel.classList.toggle('hidden', !active);
+            });
+        }
+
+        function selectBank(bank) {
+            selectedBank = bank;
+            document.querySelectorAll('.bank-btn').forEach(btn => {
+                const active = btn.dataset.bank === bank;
+                btn.className = active
+                    ? 'bank-btn py-2 rounded-xl border-2 border-brand-magenta bg-white text-xs font-extrabold text-brand-magenta'
+                    : 'bank-btn py-2 rounded-xl border-2 border-slate-200 bg-white text-xs font-extrabold text-slate-600';
+            });
+            document.getElementById('va-bank-label').textContent = `Nomor Virtual Account ${bank}`;
+            document.getElementById('va-number').textContent = bankVANumbers[bank];
+        }
+
+        function copyVA() {
+            const va = document.getElementById('va-number').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = va;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast(`Nomor VA ${selectedBank} berhasil disalin!`);
+        }
+
+        function startCountdown() {
+            stopCountdown();
+            remainingSeconds = 24 * 3600 - 1;
+            const display = document.getElementById('payment-countdown');
+
+            function tick() {
+                const h = String(Math.floor(remainingSeconds / 3600)).padStart(2, '0');
+                const m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
+                const s = String(remainingSeconds % 60).padStart(2, '0');
+                display.textContent = `${h}:${m}:${s}`;
+                if (remainingSeconds > 0) remainingSeconds--;
+            }
+            tick();
+            countdownInterval = setInterval(tick, 1000);
+        }
+
+        function stopCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+        }
+
+        function getSelectedPaymentLabel() {
+            if (selectedPaymentTab === 'va') return `Transfer VA ${selectedBank}`;
+            if (selectedPaymentTab === 'ewallet') {
+                const el = document.querySelector('input[name="ewallet"]:checked');
+                return `E-Wallet (${el ? el.value : 'GoPay'})`;
+            }
+            return 'QRIS (Instan)';
+        }
+
+        function confirmPayment() {
+            stopCountdown();
+
+            // Generate unique order ID
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('receipt-order-id').textContent = `#BSA-2026-${rand}`;
+
+            // Fill receipt info
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const city = document.getElementById('cust-city').value;
+            const address = document.getElementById('cust-address').value.trim();
+            const courier = getSelectedCourier();
+            const total = getCartSubtotal() + courier.cost;
+
+            document.getElementById('receipt-name').textContent = name;
+            document.getElementById('receipt-phone').textContent = phone;
+            document.getElementById('receipt-address').textContent = `${address}, ${city}`;
+            document.getElementById('receipt-courier').textContent = `${courier.name} (${formatRp(courier.cost)})`;
+            document.getElementById('receipt-payment').textContent = getSelectedPaymentLabel();
+            document.getElementById('receipt-total').textContent = formatRp(total);
+
+            document.getElementById('receipt-items').innerHTML = cart.map(item => `
+                <div class="flex justify-between text-xs text-slate-700">
+                    <span>${item.name} × ${item.qty}</span>
+                    <span class="font-bold">${formatRp(item.price * item.qty)}</span>
+                </div>
+            `).join('');
+
+            setStep(3);
+            lucide.createIcons();
+            showToast('Pembayaran berhasil dikonfirmasi!');
+        }
+
+        function resetAndShopAgain() {
+            cart = [];
+            updateCartUI();
+            closeCheckout();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
